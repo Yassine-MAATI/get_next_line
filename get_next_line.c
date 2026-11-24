@@ -6,7 +6,7 @@
 /*   By: ymaati <ymaati@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 09:55:55 by ymaati            #+#    #+#             */
-/*   Updated: 2026/11/20 11:53:14 by ymaati           ###   ########.fr       */
+/*   Updated: 2026/11/23 18:05:14 by ymaati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static char	*extract_line(t_queue *q)
 static char	app_str(t_queue *q, const char *buf, size_t rem, int *found_nl)
 {
 	ssize_t	nl;
-	ssize_t	len;
+	size_t	len;
 
 	while (rem > 0)
 	{
@@ -83,7 +83,7 @@ static int	read_until_nl(int fd, t_queue *q)
 	ssize_t	ret;
 	int		found_nl;
 
-	buf = malloc(BUFFER_SIZE + 1);
+	buf = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buf)
 		return (0);
 	found_nl = 0;

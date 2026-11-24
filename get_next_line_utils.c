@@ -6,7 +6,7 @@
 /*   By: ymaati <ymaati@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:43:04 by ymaati            #+#    #+#             */
-/*   Updated: 2026/11/20 10:57:28 by ymaati           ###   ########.fr       */
+/*   Updated: 2026/11/20 12:08:32 by ymaati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 ssize_t	check_nl(const char *s)
 {
+	const char	*p;
+
 	if (!s)
 		return (-1);
 	p = s;
@@ -26,7 +28,7 @@ ssize_t	check_nl(const char *s)
 	return (-1);
 }
 
-char	*ft_strdup(const char *s, size_t len)
+char	*ft_strndup(const char *s, size_t len)
 {
 	char	*ret;
 	size_t	i;
@@ -58,9 +60,9 @@ void	clear_stash(t_queue *q)
 	q->tail = NULL;
 }
 
-int	add_node(t_queque *q, const char *s, size_t len)
+int	add_node(t_queue *q, const char *s, size_t len)
 {
-	t_stash>*node;
+	t_stash	*node;
 
 	node = malloc(sizeof(t_stash));
 	if (!node)
@@ -77,7 +79,7 @@ int	add_node(t_queque *q, const char *s, size_t len)
 	if (q->tail)
 		q->tail->next = node;
 	else
-		q->head = head;
+		q->head = node;
 	q->tail = node;
 	return (1);
 }
@@ -91,7 +93,7 @@ size_t	line_len(t_stash *node)
 	{
 		total += node->len;
 		if (node->has_nl)
-			break;
+			break ;
 		node = node->next;
 	}
 	return (total);
