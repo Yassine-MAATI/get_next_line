@@ -6,7 +6,7 @@
 /*   By: ymaati <ymaati@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 09:55:55 by ymaati            #+#    #+#             */
-/*   Updated: 2026/11/23 18:05:14 by ymaati           ###   ########.fr       */
+/*   Updated: 2026/11/24 18:18:17 by ymaati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static char	*extract_line(t_queue *q)
 	return (line);
 }
 
-static char	app_str(t_queue *q, const char *buf, size_t rem, int *found_nl)
+static char	process_chunks(t_queue *q, const char *buf, size_t rem, int *found_nl)
 {
 	ssize_t	nl;
 	size_t	len;
@@ -94,7 +94,7 @@ static int	read_until_nl(int fd, t_queue *q)
 		if (ret > 0)
 		{
 			buf[ret] = '\0';
-			if (!app_str(q, buf, (size_t)ret, &found_nl))
+			if (!process_chunks(q, buf, (size_t)ret, &found_nl))
 				ret = -1;
 		}
 	}
