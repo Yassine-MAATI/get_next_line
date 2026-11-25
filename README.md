@@ -60,7 +60,7 @@ The helper functions used are and are for:
 - **line_len** Count the lenght of a line and return it.
 - **pop_head** removes and free's the head node and returns the string inside it.
 - **extract_line** move through the queue allocation a string that is a combination of all the strings inside up to the new line.
-- **process_chunks** process chunks to look for new lines and create a node for each chunk or for each new line and returns 1 on finding a new line or 0 if it doesn't contain any.
+- **proc_chunks** process chunks to look for new lines and create a node for each chunk or for each new line and returns 1 on finding a new line or 0 if it doesn't contain any.
 - **read_until_nl** continues to read and proccess chunks untill it finds a new line returning 1 on success and 0 on failure.
 ### Bonus Architecture
 
@@ -69,7 +69,7 @@ get_next_line_bonus is very similar to get_next_line with a small difference in 
 
 - **clear_stash** Removed.
 - **check_nl** Removed.
-- **process_chunk** with check_nl removed the function now iterates through the str to find the nl within it self.
+- **proc_chunk** with check_nl removed the function now iterates through the str to find the nl within it self.
 - **ft_get_queue** returns the linked list for the fd or create a new queue item when it doesnt find it .
 - **remove_fd_queue** clears the queue node and the full stash linked list on error or EOF.
 
