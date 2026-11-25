@@ -72,3 +72,11 @@ get_next_line_bonus is very similar to get_next_line with a small difference in 
 - **process_chunk** with check_nl removed the function now iterates through the str to find the nl within it self.
 - **ft_get_queue** returns the linked list for the fd or create a new queue item when it doesnt find it .
 - **remove_fd_queue** clears the queue node and the full stash linked list on error or EOF.
+
+# Resources 
+- [GEEKS static variables](https://www.geeksforgeeks.org/c/static-variables-in-c/)
+- [tutorial point static keyworld](https://www.tutorialspoint.com/cprogramming/c_static_keyword.htm)
+- [tutorial point strage classes](https://www.tutorialspoint.com/cprogramming/c_storage_classes.htm)
+### AI usage
+
+	AI tools were used in the Research, Proof reading and understanding the some of incounterd bugs during the devolopement of this project.
